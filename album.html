@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <title>ARSHA - Album</title>
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <a href="home.html" class="sitename">
+          <h1>ARSHA</h1>
+        </a>
+      </div>
+
+      <div
+        class="hamburger"
+        id="hamburger-icon"
+        onclick="toggleMobileMenu(this)"
+      >
+        <div class="bar1"></div>
+        <div class="bar2"></div>
+        <div class="bar3"></div>
+        <ul class="mobile-menua">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="album.html" class="active">Album</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-conditions.html">Terms and Conditions</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <nav class="navmenua">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="album.html" class="active">Album</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-conditions.html">Terms and Conditions</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Start of Album Section -->
+    <section id="Album" class="album-section">
+      <div class="section-title">
+        <h2>ALBUM</h2>
+        <div class="underline"></div>
+        <p>
+          Explore our gallery of beautiful moments and memorable experiences
+        </p>
+      </div>
+      <div class="container">
+        <!-- Filter Buttons -->
+        <div class="album-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="events">Events</button>
+          <button class="filter-btn" data-filter="nature">Nature</button>
+          <button class="filter-btn" data-filter="portraits">Portraits</button>
+          <button class="filter-btn" data-filter="architecture">
+            Architecture
+          </button>
+        </div>
+
+        <!-- Album Grid -->
+        <div class="album-grid">
+          <div class="album-item" data-category="events">
+            <div class="album-image">
+              <img src="images/album-1.jpg" alt="Event Photo 1" />
+              <div class="album-overlay">
+                <div class="album-info">
+                  <h4>Corporate Event</h4>
+                  <p>Annual Conference 2024</p>
+                  <div class="album-icons">
+                    <i
+                      class="fas fa-search-plus"
+                      onclick="openLightbox('images/album-1.jpg')"
+                    ></i>
+                    <i class="fas fa-external-link-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="album-item" data-category="nature">
+            <div class="album-image">
+              <img src="images/album-2.jpg" alt="Nature Photo 1" />
+              <div class="album-overlay">
+                <div class="album-info">
+                  <h4>Mountain Landscape</h4>
+                  <p>Beautiful sunrise view</p>
+                  <div class="album-icons">
+                    <i
+                      class="fas fa-search-plus"
+                      onclick="openLightbox('images/album-2.jpg')"
+                    ></i>
+                    <i class="fas fa-external-link-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="album-item" data-category="portraits">
+            <div class="album-image">
+              <img src="images/album-3.jpg" alt="Portrait Photo 1" />
+              <div class="album-overlay">
+                <div class="album-info">
+                  <h4>Professional Portrait</h4>
+                  <p>Team member headshot</p>
+                  <div class="album-icons">
+                    <i
+                      class="fas fa-search-plus"
+                      onclick="openLightbox('images/album-3.jpg')"
+                    ></i>
+                    <i class="fas fa-external-link-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="album-item" data-category="architecture">
+            <div class="album-image">
+              <img src="images/album-4.jpg" alt="Architecture Photo 1" />
+              <div class="album-overlay">
+                <div class="album-info">
+                  <h4>Modern Building</h4>
+                  <p>Downtown office complex</p>
+                  <div class="album-icons">
+                    <i
+                      class="fas fa-search-plus"
+                      onclick="openLightbox('images/album-4.jpg')"
+                    ></i>
+                    <i class="fas fa-external-link-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="album-item" data-category="events">
+            <div class="album-image">
+              <img src="images/album-5.jpg" alt="Event Photo 2" />
+              <div class="album-overlay">
+                <div class="album-info">
+                  <h4>Team Building</h4>
+                  <p>Company retreat activities</p>
+                  <div class="album-icons">
+                    <i
+                      class="fas fa-search-plus"
+                      onclick="openLightbox('images/album-5.jpg')"
+                    ></i>
+                    <i class="fas fa-external-link-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="album-item" data-category="nature">
+            <div class="album-image">
+              <img src="images/album-6.jpg" alt="Nature Photo 2" />
+              <div class="album-overlay">
+                <div class="album-info">
+                  <h4>Ocean View</h4>
+                  <p>Peaceful beach scene</p>
+                  <div class="album-icons">
+                    <i
+                      class="fas fa-search-plus"
+                      onclick="openLightbox('images/album-6.jpg')"
+                    ></i>
+                    <i class="fas fa-external-link-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="album-item" data-category="portraits">
+            <div class="album-image">
+              <img src="images/album-7.jpg" alt="Portrait Photo 2" />
+              <div class="album-overlay">
+                <div class="album-info">
+                  <h4>Creative Portrait</h4>
+                  <p>Artistic photography</p>
+                  <div class="album-icons">
+                    <i
+                      class="fas fa-search-plus"
+                      onclick="openLightbox('images/album-7.jpg')"
+                    ></i>
+                    <i class="fas fa-external-link-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="album-item" data-category="architecture">
+            <div class="album-image">
+              <img src="images/album-8.jpg" alt="Architecture Photo 2" />
+              <div class="album-overlay">
+                <div class="album-info">
+                  <h4>Historic Building</h4>
+                  <p>Classical architecture</p>
+                  <div class="album-icons">
+                    <i
+                      class="fas fa-search-plus"
+                      onclick="openLightbox('images/album-8.jpg')"
+                    ></i>
+                    <i class="fas fa-external-link-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="album-item" data-category="events">
+            <div class="album-image">
+              <img src="images/album-9.jpg" alt="Event Photo 3" />
+              <div class="album-overlay">
+                <div class="album-info">
+                  <h4>Product Launch</h4>
+                  <p>New product presentation</p>
+                  <div class="album-icons">
+                    <i
+                      class="fas fa-search-plus"
+                      onclick="openLightbox('images/album-9.jpg')"
+                    ></i>
+                    <i class="fas fa-external-link-alt"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End of Album Section -->
+
+    <!-- Start of Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <!-- Company Info -->
+          <div class="footer-section">
+            <h3>ARSHA</h3>
+            <p>
+              We are a team of talented designers making websites with Bootstrap
+              to help businesses grow online.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="home.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="team.html">Team</a></li>
+            </ul>
+          </div>
+
+          <!-- Legal -->
+          <div class="footer-section">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="return-policy.html">Return Policy</a></li>
+              <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="footer-section">
+            <h4>Contact Info</h4>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>A108 Adam Street, New York, NY 535022</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+1 5589 55488 55</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>info@arsha.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <div class="copyright">
+            <p>&copy; 2025 <strong>ARSHA</strong>. All Rights Reserved.</p>
+          </div>
+          <div class="developer">
+            <p>Developed by <strong>Abdelrahman Jaber</strong></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- End of Footer -->
+    
+    <script>
+      function toggleMobileMenu(menu) {
+        menu.classList.toggle("open");
+      }
+      
+      function openLightbox(imagePath) {
+        // Lightbox functionality would go here
+        console.log('Opening lightbox for:', imagePath);
+      }
+    </script>
+  </body>
+</html>
