@@ -3,119 +3,191 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" type="text/css" href="css/styles.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'arsha-primary': '#2c4776',
+              'arsha-secondary': '#007bff',
+              'arsha-blue-light': '#4a90e2',
+              'arsha-gray-light': '#f8f9fa',
+              'arsha-dark': '#343a40'
+            },
+            fontFamily: {
+              'arsha': ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif']
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' }
+              },
+              bounceIn: {
+                '0%': { transform: 'scale(0.3)', opacity: '0' },
+                '50%': { transform: 'scale(1.05)' },
+                '70%': { transform: 'scale(0.9)' },
+                '100%': { transform: 'scale(1)', opacity: '1' }
+              }
+            },
+            animation: {
+              'fadeInUp': 'fadeInUp 0.8s ease-out',
+              'bounceIn': 'bounceIn 1s ease-out'
+            }
+          }
+        }
+      }
+    </script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
     <title>ARSHA - Return Policy</title>
   </head>
-  <body>
-    <header class="header">
-      <div>
-        <a href="home.html" class="sitename">
-          <h1>ARSHA</h1>
-        </a>
-      </div>
+  <body class="font-arsha bg-white">
+    <header class="bg-white shadow-lg fixed w-full top-0 z-50">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="flex-shrink-0">
+            <a href="home.html" class="text-2xl font-bold text-arsha-primary hover:text-arsha-secondary transition-colors duration-300">
+              ARSHA
+            </a>
+          </div>
 
-      <div
-        class="hamburger"
-        id="hamburger-icon"
-        onclick="toggleMobileMenu(this)"
-      >
-        <div class="bar1"></div>
-        <div class="bar2"></div>
-        <div class="bar3"></div>
-        <ul class="mobile-menua">
-          <li><a href="home.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="album.html">Album</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="return-policy.html" class="active">Return Policy</a></li>
-          <li><a href="terms-conditions.html">Terms and Conditions</a></li>
-          <li><a href="team.html">Team</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <nav class="navmenua">
-        <ul>
-          <li><a href="home.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="album.html">Album</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="return-policy.html" class="active">Return Policy</a></li>
-          <li><a href="terms-conditions.html">Terms and Conditions</a></li>
-          <li><a href="team.html">Team</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+          <!-- Desktop Navigation -->
+          <div class="hidden lg:block">
+            <ul class="flex space-x-8">
+              <li><a href="home.html" class="text-gray-700 hover:text-arsha-secondary font-medium transition-colors duration-300">Home</a></li>
+              <li><a href="about.html" class="text-gray-700 hover:text-arsha-secondary font-medium transition-colors duration-300">About</a></li>
+              <li><a href="services.html" class="text-gray-700 hover:text-arsha-secondary font-medium transition-colors duration-300">Services</a></li>
+              <li><a href="portfolio.html" class="text-gray-700 hover:text-arsha-secondary font-medium transition-colors duration-300">Portfolio</a></li>
+              <li><a href="album.html" class="text-gray-700 hover:text-arsha-secondary font-medium transition-colors duration-300">Album</a></li>
+              <li><a href="privacy-policy.html" class="text-gray-700 hover:text-arsha-secondary font-medium transition-colors duration-300">Privacy Policy</a></li>
+              <li><a href="return-policy.html" class="text-arsha-secondary font-medium border-b-2 border-arsha-secondary">Return Policy</a></li>
+              <li><a href="terms-conditions.html" class="text-gray-700 hover:text-arsha-secondary font-medium transition-colors duration-300">Terms and Conditions</a></li>
+              <li><a href="team.html" class="text-gray-700 hover:text-arsha-secondary font-medium transition-colors duration-300">Team</a></li>
+              <li><a href="contact.html" class="text-gray-700 hover:text-arsha-secondary font-medium transition-colors duration-300">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="lg:hidden">
+            <button onclick="toggleMobileMenu()" class="mobile-menu-button p-2 rounded-md text-gray-700 hover:text-arsha-secondary hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-arsha-secondary transition-all duration-300">
+              <div class="w-6 h-6 relative">
+                <div class="absolute inset-0 flex flex-col justify-center space-y-1">
+                  <div class="w-full h-0.5 bg-current transition-all duration-300"></div>
+                  <div class="w-full h-0.5 bg-current transition-all duration-300"></div>
+                  <div class="w-full h-0.5 bg-current transition-all duration-300"></div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden fixed inset-x-0 top-16 bg-white shadow-lg border-t border-gray-200 opacity-0 invisible scale-95 transition-all duration-300 transform origin-top">
+          <div class="px-4 py-6 space-y-4">
+            <a href="home.html" class="block text-gray-700 hover:text-arsha-secondary font-medium py-2 transition-colors duration-300">Home</a>
+            <a href="about.html" class="block text-gray-700 hover:text-arsha-secondary font-medium py-2 transition-colors duration-300">About</a>
+            <a href="services.html" class="block text-gray-700 hover:text-arsha-secondary font-medium py-2 transition-colors duration-300">Services</a>
+            <a href="portfolio.html" class="block text-gray-700 hover:text-arsha-secondary font-medium py-2 transition-colors duration-300">Portfolio</a>
+            <a href="album.html" class="block text-gray-700 hover:text-arsha-secondary font-medium py-2 transition-colors duration-300">Album</a>
+            <a href="privacy-policy.html" class="block text-gray-700 hover:text-arsha-secondary font-medium py-2 transition-colors duration-300">Privacy Policy</a>
+            <a href="return-policy.html" class="block text-arsha-secondary font-medium py-2 border-l-4 border-arsha-secondary pl-4">Return Policy</a>
+            <a href="terms-conditions.html" class="block text-gray-700 hover:text-arsha-secondary font-medium py-2 transition-colors duration-300">Terms and Conditions</a>
+            <a href="team.html" class="block text-gray-700 hover:text-arsha-secondary font-medium py-2 transition-colors duration-300">Team</a>
+            <a href="contact.html" class="block text-gray-700 hover:text-arsha-secondary font-medium py-2 transition-colors duration-300">Contact</a>
+          </div>
+        </div>
       </nav>
     </header>
 
     <!-- Start of Return Policy Section -->
-    <section id="Return Policy" class="return-policy-section">
-      <div class="section-title">
-        <h2>RETURN POLICY</h2>
-        <div class="underline"></div>
-        <p>Simple and hassle-free returns for your peace of mind</p>
-      </div>
-      <div class="container">
-        <div class="return-content">
-          <div class="policy-grid">
-            <div class="return-card">
-              <div class="return-icon">
-                <i class="fas fa-calendar-alt"></i>
+    <section id="Return Policy" class="pt-24 pb-16 bg-arsha-gray-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 animate-fadeInUp">
+          <h2 class="text-4xl font-bold text-arsha-primary mb-4">RETURN POLICY</h2>
+          <div class="w-16 h-1 bg-arsha-secondary mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Simple and hassle-free returns for your peace of mind
+          </p>
+        </div>
+
+        <div class="space-y-12 animate-bounceIn">
+          <!-- Return Policy Cards Grid -->
+          <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-8">
+            <!-- 30-Day Returns -->
+            <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <div class="w-16 h-16 bg-arsha-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-calendar-alt text-white text-2xl"></i>
               </div>
-              <h3>30-Day Returns</h3>
-              <p>Return items within 30 days of purchase for a full refund</p>
+              <h3 class="text-xl font-semibold text-arsha-primary mb-4">30-Day Returns</h3>
+              <p class="text-gray-600 leading-relaxed">Return items within 30 days of purchase for a full refund</p>
             </div>
 
-            <div class="return-card">
-              <div class="return-icon">
-                <i class="fas fa-box"></i>
+            <!-- Original Condition -->
+            <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <div class="w-16 h-16 bg-arsha-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-box text-white text-2xl"></i>
               </div>
-              <h3>Original Condition</h3>
-              <p>Items must be unused, undamaged, and in original packaging</p>
+              <h3 class="text-xl font-semibold text-arsha-primary mb-4">Original Condition</h3>
+              <p class="text-gray-600 leading-relaxed">Items must be unused, undamaged, and in original packaging</p>
             </div>
 
-            <div class="return-card">
-              <div class="return-icon">
-                <i class="fas fa-receipt"></i>
+            <!-- Proof of Purchase -->
+            <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <div class="w-16 h-16 bg-arsha-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-receipt text-white text-2xl"></i>
               </div>
-              <h3>Proof of Purchase</h3>
-              <p>Original receipt or order confirmation required</p>
+              <h3 class="text-xl font-semibold text-arsha-primary mb-4">Proof of Purchase</h3>
+              <p class="text-gray-600 leading-relaxed">Original receipt or order confirmation required</p>
             </div>
 
-            <div class="return-card">
-              <div class="return-icon">
-                <i class="fas fa-shipping-fast"></i>
+            <!-- Free Returns -->
+            <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <div class="w-16 h-16 bg-arsha-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-shipping-fast text-white text-2xl"></i>
               </div>
-              <h3>Free Returns</h3>
-              <p>We cover return shipping costs for defective items</p>
+              <h3 class="text-xl font-semibold text-arsha-primary mb-4">Free Returns</h3>
+              <p class="text-gray-600 leading-relaxed">We cover return shipping costs for defective items</p>
             </div>
           </div>
 
-          <div class="return-process">
-            <h3>How to Return</h3>
-            <div class="process-steps">
-              <div class="step">
-                <span class="step-number">1</span>
-                <p>Contact us at returns@arsha.com</p>
+          <!-- Return Process -->
+          <div class="bg-white rounded-lg shadow-lg p-8 mt-12">
+            <h3 class="text-3xl font-bold text-arsha-primary text-center mb-8">How to Return</h3>
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-8">
+              <!-- Step 1 -->
+              <div class="text-center">
+                <div class="w-16 h-16 bg-arsha-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                  1
+                </div>
+                <p class="text-gray-600 font-medium">Contact us at returns@arsha.com</p>
               </div>
-              <div class="step">
-                <span class="step-number">2</span>
-                <p>Receive return authorization</p>
+
+              <!-- Step 2 -->
+              <div class="text-center">
+                <div class="w-16 h-16 bg-arsha-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                  2
+                </div>
+                <p class="text-gray-600 font-medium">Receive return authorization</p>
               </div>
-              <div class="step">
-                <span class="step-number">3</span>
-                <p>Ship item with provided label</p>
+
+              <!-- Step 3 -->
+              <div class="text-center">
+                <div class="w-16 h-16 bg-arsha-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                  3
+                </div>
+                <p class="text-gray-600 font-medium">Ship item with provided label</p>
               </div>
-              <div class="step">
-                <span class="step-number">4</span>
-                <p>Get refund within 5-7 business days</p>
+
+              <!-- Step 4 -->
+              <div class="text-center">
+                <div class="w-16 h-16 bg-arsha-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                  4
+                </div>
+                <p class="text-gray-600 font-medium">Get refund within 5-7 business days</p>
               </div>
             </div>
           </div>
@@ -125,77 +197,81 @@
     <!-- End of Return Policy Section -->
 
     <!-- Start of Footer -->
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-content">
+    <footer class="bg-arsha-primary text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-8">
           <!-- Company Info -->
-          <div class="footer-section">
-            <h3>ARSHA</h3>
-            <p>
+          <div class="space-y-4">
+            <h3 class="text-2xl font-bold text-white">ARSHA</h3>
+            <p class="text-gray-300 leading-relaxed">
               We are a team of talented designers making websites with Bootstrap
               to help businesses grow online.
             </p>
-            <div class="social-links">
-              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-              <a href="#" class="social-link"
-                ><i class="fab fa-facebook-f"></i
-              ></a>
-              <a href="#" class="social-link"
-                ><i class="fab fa-instagram"></i
-              ></a>
-              <a href="#" class="social-link"
-                ><i class="fab fa-linkedin-in"></i
-              ></a>
+            <div class="flex space-x-4">
+              <a href="#" class="w-10 h-10 bg-arsha-secondary rounded-full flex items-center justify-center text-white hover:bg-arsha-blue-light transition-colors duration-300">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-arsha-secondary rounded-full flex items-center justify-center text-white hover:bg-arsha-blue-light transition-colors duration-300">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-arsha-secondary rounded-full flex items-center justify-center text-white hover:bg-arsha-blue-light transition-colors duration-300">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-arsha-secondary rounded-full flex items-center justify-center text-white hover:bg-arsha-blue-light transition-colors duration-300">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
             </div>
           </div>
 
           <!-- Quick Links -->
-          <div class="footer-section">
-            <h4>Quick Links</h4>
-            <ul>
-              <li><a href="home.html">Home</a></li>
-              <li><a href="about.html">About</a></li>
-              <li><a href="services.html">Services</a></li>
-              <li><a href="portfolio.html">Portfolio</a></li>
-              <li><a href="team.html">Team</a></li>
+          <div class="space-y-4">
+            <h4 class="text-lg font-semibold text-white">Quick Links</h4>
+            <ul class="space-y-2">
+              <li><a href="home.html" class="text-gray-300 hover:text-white transition-colors duration-300">Home</a></li>
+              <li><a href="about.html" class="text-gray-300 hover:text-white transition-colors duration-300">About</a></li>
+              <li><a href="services.html" class="text-gray-300 hover:text-white transition-colors duration-300">Services</a></li>
+              <li><a href="portfolio.html" class="text-gray-300 hover:text-white transition-colors duration-300">Portfolio</a></li>
+              <li><a href="team.html" class="text-gray-300 hover:text-white transition-colors duration-300">Team</a></li>
             </ul>
           </div>
 
           <!-- Legal -->
-          <div class="footer-section">
-            <h4>Legal</h4>
-            <ul>
-              <li><a href="privacy-policy.html">Privacy Policy</a></li>
-              <li><a href="return-policy.html">Return Policy</a></li>
-              <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+          <div class="space-y-4">
+            <h4 class="text-lg font-semibold text-white">Legal</h4>
+            <ul class="space-y-2">
+              <li><a href="privacy-policy.html" class="text-gray-300 hover:text-white transition-colors duration-300">Privacy Policy</a></li>
+              <li><a href="return-policy.html" class="text-gray-300 hover:text-white transition-colors duration-300">Return Policy</a></li>
+              <li><a href="terms-conditions.html" class="text-gray-300 hover:text-white transition-colors duration-300">Terms & Conditions</a></li>
             </ul>
           </div>
 
           <!-- Contact Info -->
-          <div class="footer-section">
-            <h4>Contact Info</h4>
-            <div class="contact-item">
-              <i class="fas fa-map-marker-alt"></i>
-              <span>A108 Adam Street, New York, NY 535022</span>
-            </div>
-            <div class="contact-item">
-              <i class="fas fa-phone"></i>
-              <span>+1 5589 55488 55</span>
-            </div>
-            <div class="contact-item">
-              <i class="fas fa-envelope"></i>
-              <span>info@arsha.com</span>
+          <div class="space-y-4">
+            <h4 class="text-lg font-semibold text-white">Contact Info</h4>
+            <div class="space-y-3">
+              <div class="flex items-start space-x-3">
+                <i class="fas fa-map-marker-alt text-arsha-secondary mt-1"></i>
+                <span class="text-gray-300">A108 Adam Street, New York, NY 535022</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-phone text-arsha-secondary"></i>
+                <span class="text-gray-300">+1 5589 55488 55</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-envelope text-arsha-secondary"></i>
+                <span class="text-gray-300">info@arsha.com</span>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Footer Bottom -->
-        <div class="footer-bottom">
-          <div class="copyright">
-            <p>&copy; 2025 <strong>ARSHA</strong>. All Rights Reserved.</p>
+        <div class="border-t border-gray-600 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <div class="text-center md:text-left">
+            <p class="text-gray-300">&copy; 2025 <strong class="text-white">ARSHA</strong>. All Rights Reserved.</p>
           </div>
-          <div class="developer">
-            <p>Developed by <strong>Abdelrahman Jaber</strong></p>
+          <div class="text-center md:text-right mt-4 md:mt-0">
+            <p class="text-gray-300">Developed by <strong class="text-white">Abdelrahman Jaber</strong></p>
           </div>
         </div>
       </div>
@@ -203,8 +279,30 @@
     <!-- End of Footer -->
     
     <script>
-      function toggleMobileMenu(menu) {
-        menu.classList.toggle("open");
+      function toggleMobileMenu() {
+        const mobileMenu = document.getElementById('mobile-menu');
+        const button = document.querySelector('.mobile-menu-button');
+        const bars = button.querySelectorAll('div div');
+        
+        if (mobileMenu.classList.contains('opacity-0')) {
+          // Open menu
+          mobileMenu.classList.remove('opacity-0', 'invisible', 'scale-95');
+          mobileMenu.classList.add('opacity-100', 'visible', 'scale-100');
+          
+          // Animate hamburger to X
+          if (bars[0]) bars[0].style.transform = 'rotate(-45deg) translate(-6px, 6px)';
+          if (bars[1]) bars[1].style.opacity = '0';
+          if (bars[2]) bars[2].style.transform = 'rotate(45deg) translate(-6px, -6px)';
+        } else {
+          // Close menu
+          mobileMenu.classList.add('opacity-0', 'invisible', 'scale-95');
+          mobileMenu.classList.remove('opacity-100', 'visible', 'scale-100');
+          
+          // Reset hamburger
+          if (bars[0]) bars[0].style.transform = '';
+          if (bars[1]) bars[1].style.opacity = '';
+          if (bars[2]) bars[2].style.transform = '';
+        }
       }
     </script>
   </body>
